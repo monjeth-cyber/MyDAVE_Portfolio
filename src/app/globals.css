@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+   DESIGN SYSTEM TOKENS — Tactile Technical Editorial (Dark Default / Light)
+   ============================================================================ */
+:root {
+  --bg-canvas: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f4f4f5;
+  --border-hairline: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.16);
+  --ink-primary: #09090b;
+  --ink-secondary: #52525b;
+  --accent-signal: #059669;
+  --accent-soft: rgba(5, 150, 105, 0.12);
+  --grid-line: rgba(0, 0, 0, 0.035);
+  --glass-bg: rgba(250, 250, 250, 0.82);
+}
+
+html.dark {
+  --bg-canvas: #09090b;
+  --bg-surface: #121215;
+  --bg-surface-elevated: #18181c;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --ink-primary: #f4f4f5;
+  --ink-secondary: #a1a1aa;
+  --accent-signal: #10b981;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --grid-line: rgba(255, 255, 255, 0.03);
+  --glass-bg: rgba(9, 9, 11, 0.8);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surfaceElevated: var(--bg-surface-elevated);
+  --color-ink: var(--ink-primary);
+  --color-inkMuted: var(--ink-secondary);
+  --color-accent: var(--accent-signal);
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-signal);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+/* Subtle Swiss Technical Architectural Grid Backdrop */
+.editorial-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.hairline-border {
+  border-color: var(--border-hairline);
+}
+
+.hairline-border-strong {
+  border-color: var(--border-strong);
+}
+
+.glass-nav {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.display-tracking {
+  letter-spacing: -0.035em;
+}
+
+/* Hanging ID Stage Reserved Dimensions (CLS = 0.00 Contract) */
+.id-stage-container {
+  height: 380px;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (min-width: 768px) {
+  .id-stage-container {
+    height: 520px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .id-stage-container {
+    height: 580px;
+  }
+}
+
+.id-stage-container.is-dragging {
+  touch-action: none;
+  cursor: grabbing;
+}
+
+.id-stage-container.is-hovering-badge {
+  cursor: grab;
+}
+
+/* Tier 2 / Tier 3 CSS Fallback Badge Styling */
+.fallback-card-perspective {
+  perspective: 1000px;
+}
+
+.fallback-card-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out;
+}
+
+.fallback-card-glare {
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 30%),
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0) 65%
+  );
+}
+
+/* Live Availability Emerald Pulse */
+@keyframes signal-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  75%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.animate-signal-ping {
+  animation: signal-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Reduced Motion Parity (Tier 3 Degradation) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .animate-signal-ping {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+  .reveal-safe {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
